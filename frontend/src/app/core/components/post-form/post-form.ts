@@ -1,21 +1,10 @@
-import {
-  Component,
-  inject,
-  Input,
-  output,
-  signal,
-  ViewChild,
-} from '@angular/core';
+import { Component, inject, Input, output, signal, ViewChild } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';
-import {
-  FileSelectEvent,
-  FileUpload,
-  FileUploadModule,
-} from 'primeng/fileupload';
+import { FileSelectEvent, FileUpload, FileUploadModule } from 'primeng/fileupload';
 import { FileValidationService } from '../../services/file-validation.service';
 import { Tooltip } from 'primeng/tooltip';
-import { form, maxLength, FormField, required, submit } from '@angular/forms/signals';
+import { form, maxLength, required, submit } from '@angular/forms/signals';
 import { InputFieldSignalForms } from '../input-field-signal-forms/input-field-signal-forms';
 
 export interface PostFormSubmit {
@@ -28,14 +17,7 @@ export const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 export const ACCEPT_FILE_TYPES = ['image/jpeg', 'image/png', 'image/gif'];
 @Component({
   selector: 'app-post-form',
-  imports: [
-    InputFieldSignalForms,
-    ButtonModule,
-    FileUploadModule,
-    TranslateModule,
-    Tooltip,
-    FormField
-  ],
+  imports: [InputFieldSignalForms, ButtonModule, FileUploadModule, TranslateModule, Tooltip],
   templateUrl: './post-form.html',
   styleUrl: './post-form.scss',
 })
@@ -55,8 +37,8 @@ export class PostForm {
   submitForm = output<PostFormSubmit>();
   postFormModel = signal<PostFormSubmit>({
     content: '',
-  })
-  postForm = form(this.postFormModel, (schemaPath) => {
+  });
+  postForm = form(this.postFormModel, schemaPath => {
     required(schemaPath.content);
     maxLength(schemaPath.content, 255, { message: 'postValidations.maxLength' });
   });
@@ -90,7 +72,7 @@ export class PostForm {
       this.mediaUpload?.clear();
       return;
     }
-    this.previewUrl.update((prev) => {
+    this.previewUrl.update(prev => {
       if (prev) URL.revokeObjectURL(prev);
       return URL.createObjectURL(file);
     });
@@ -98,7 +80,7 @@ export class PostForm {
   }
 
   clearMedia(): void {
-    this.previewUrl.update((prev) => {
+    this.previewUrl.update(prev => {
       if (prev) URL.revokeObjectURL(prev);
       return null;
     });

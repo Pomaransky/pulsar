@@ -14,12 +14,12 @@ import { Settings } from '../../components/settings/settings';
 import { TranslateModule } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ModalService } from '../../services/modal.service';
-import { form, required, FormField, minLength, submit } from '@angular/forms/signals'
+import { form, required, minLength, submit } from '@angular/forms/signals';
 import { InputFieldSignalForms } from '../../components/input-field-signal-forms/input-field-signal-forms';
 
 @Component({
   selector: 'app-login',
-  imports: [ButtonModule, FormField, MessageModule, CardModule, Settings, TranslateModule, InputFieldSignalForms],
+  imports: [ButtonModule, MessageModule, CardModule, Settings, TranslateModule, InputFieldSignalForms],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
@@ -33,9 +33,9 @@ export class Login implements OnInit {
 
   loginFormModel = signal<LoginCredentials>({
     identifier: '',
-    password: ''
-  })
-  loginForm = form(this.loginFormModel, (fieldPath) => {
+    password: '',
+  });
+  loginForm = form(this.loginFormModel, fieldPath => {
     required(fieldPath.identifier, { message: 'login.emailOrUsernameRequired' });
     required(fieldPath.password, { message: 'login.passwordRequired' });
     minLength(fieldPath.password, 8, { message: 'login.passwordMinLength' });
@@ -53,7 +53,7 @@ export class Login implements OnInit {
   async onLogin(event: Event): Promise<void> {
     event.preventDefault();
 
-    await submit(this.loginForm, async (f) => {
+    await submit(this.loginForm, async f => {
       try {
         await firstValueFrom(this.authService.login(f().value()));
         return undefined; // Succsess
@@ -63,7 +63,7 @@ export class Login implements OnInit {
           {
             field: f, // Form-wide error
             kind: 'auth',
-            message: err instanceof Error && err?.message || 'login.loginError',
+            message: (err instanceof Error && err?.message) || 'login.loginError',
           },
         ];
       }

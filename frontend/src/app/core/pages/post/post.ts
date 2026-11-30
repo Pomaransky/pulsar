@@ -1,23 +1,8 @@
-import {
-  Component,
-  DestroyRef,
-  effect,
-  inject,
-  OnDestroy,
-  OnInit,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
-import {
-  PostForm,
-  PostCard,
-  type PostFormSubmit,
-  PostsList,
-  Spinner,
-} from '../../components';
+import { PostForm, PostCard, type PostFormSubmit, PostsList, Spinner } from '../../components';
 import { TranslateModule } from '@ngx-translate/core';
 import { PostsStore } from '../../store/posts.store';
 import { PostApi } from '../../services/post-api';
@@ -25,14 +10,7 @@ import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'app-post',
-  imports: [
-    PostForm,
-    PostCard,
-    PostsList,
-    TranslateModule,
-    ButtonModule,
-    Spinner,
-  ],
+  imports: [PostForm, PostCard, PostsList, TranslateModule, ButtonModule, Spinner],
   templateUrl: './post.html',
   styleUrl: './post.scss',
 })
@@ -58,9 +36,9 @@ export class Post implements OnInit, OnDestroy {
     this.route.paramMap
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        map((params) => params.get('id')!),
+        map(params => params.get('id')!)
       )
-      .subscribe((documentId) => this.postsStore.loadCurrentPost(documentId));
+      .subscribe(documentId => this.postsStore.loadCurrentPost(documentId));
   }
 
   ngOnDestroy(): void {
@@ -71,7 +49,7 @@ export class Post implements OnInit, OnDestroy {
   commentFormRef = viewChild<PostForm>('commentFormRef');
 
   toggleCommentForm(): void {
-    this.showCommentForm.update((v) => !v);
+    this.showCommentForm.update(v => !v);
   }
 
   onCommentSubmit(payload: PostFormSubmit): void {
@@ -80,7 +58,7 @@ export class Post implements OnInit, OnDestroy {
       .addPost(payload.content, payload.parentDocumentId, payload.media)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (post) => {
+        next: post => {
           this.postsStore.prependPost(post, payload.parentDocumentId);
           this.commentFormRef()?.reset();
           this.showCommentForm.set(false);

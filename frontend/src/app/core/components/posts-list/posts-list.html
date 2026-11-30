@@ -2,7 +2,7 @@
   @if (!isPostsLoading() && postsData().length === 0) {
     <p class="text-sm text-gray-500">
       {{
-        (parentDocumentId ? "post.noCommentsYet" : "post.noPostsYet")
+        (parentDocumentId ? 'post.noCommentsYet' : 'post.noPostsYet')
           | translate
       }}
     </p>

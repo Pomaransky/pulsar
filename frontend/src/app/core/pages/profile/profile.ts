@@ -1,10 +1,4 @@
-import {
-  Component,
-  DestroyRef,
-  inject,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ViewChild } from '@angular/core';
 import { UserStore } from '../../store/user.store';
 import { Spinner, DataRow, Avatar } from '../../components';
 import { ButtonModule } from 'primeng/button';
@@ -16,11 +10,7 @@ import { CardModule } from 'primeng/card';
 import { Title } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
 import { PageTitle } from '../../constants';
-import {
-  FileSelectEvent,
-  FileUpload,
-  FileUploadModule,
-} from 'primeng/fileupload';
+import { FileSelectEvent, FileUpload, FileUploadModule } from 'primeng/fileupload';
 import { FileValidationService } from '../../services/file-validation.service';
 import { UserApiService } from '../../services/user-api-service';
 import { switchMap } from 'rxjs';
@@ -93,7 +83,7 @@ export class Profile implements OnInit {
       .uploadAvatar(file, currentUser.id, currentAvatarId)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        switchMap(() => this.userApiService.getMe()),
+        switchMap(() => this.userApiService.getMe())
       )
       .subscribe();
   }

@@ -8,13 +8,13 @@ export const loginGuard: CanActivateFn = () => {
   const router = inject(Router);
 
   return authService.getAuthState().pipe(
-    map((isAuthenticated) => {
+    map(isAuthenticated => {
       if (isAuthenticated) {
         router.navigate(['/']);
         return false;
       } else {
         return true;
       }
-    }),
+    })
   );
 };

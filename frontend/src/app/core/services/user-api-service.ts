@@ -1,15 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { StrapiRefUid } from '../models';
 import { ApiService } from './api-service';
-import {
-  catchError,
-  finalize,
-  Observable,
-  of,
-  tap,
-  throwError,
-  switchMap,
-} from 'rxjs';
+import { catchError, finalize, Observable, of, tap, throwError, switchMap } from 'rxjs';
 import { UserStore } from '../store/user.store';
 import { Paginated, TableLoadParams, User, UserBanUpdate } from '../models';
 import { ToastService } from './toast-service';
@@ -31,36 +23,24 @@ export class UserApiService extends ApiService {
     super();
   }
 
-  uploadAvatar(
-    file: File,
-    userId: number,
-    currentAvatarId: string | null,
-  ): Observable<unknown> {
-    return this.fileApiService
-      .uploadFile(file, StrapiRefUid.USER, userId, 'avatar')
-      .pipe(
-        switchMap(() =>
-          currentAvatarId
-            ? this.fileApiService.deleteFile(currentAvatarId)
-            : of(null),
-        ),
-        tap((res) => {
-          console.log(res);
-          this.toastService.successToast(
-            this.translate.instant('upload.success'),
-          );
-        }),
-        catchError((err) => {
-          this.toastService.errorToast(this.translate.instant('upload.error'));
-          return throwError(() => err);
-        }),
-      );
+  uploadAvatar(file: File, userId: number, currentAvatarId: string | null): Observable<unknown> {
+    return this.fileApiService.uploadFile(file, StrapiRefUid.USER, userId, 'avatar').pipe(
+      switchMap(() => (currentAvatarId ? this.fileApiService.deleteFile(currentAvatarId) : of(null))),
+      tap(res => {
+        console.log(res);
+        this.toastService.successToast(this.translate.instant('upload.success'));
+      }),
+      catchError(err => {
+        this.toastService.errorToast(this.translate.instant('upload.error'));
+        return throwError(() => err);
+      })
+    );
   }
 
   getMe(): Observable<User | null> {
     this.userStore.setMeLoading(true);
     return this.get<User>('users/me?populate=role&populate=avatar').pipe(
-      tap((user) => {
+      tap(user => {
         this.userStore.setMe(user);
       }),
       catchError(() => {
@@ -68,25 +48,21 @@ export class UserApiService extends ApiService {
       }),
       finalize(() => {
         this.userStore.setMeLoading(false);
-      }),
+      })
     );
   }
 
   editMe(data: EditForm & Pick<User, 'id'>): Observable<User | null> {
     return this.put<User>(`user/me`, data).pipe(
       tap(() => {
-        this.toastService.successToast(
-          this.translate.instant('user.userDataUpdated'),
-        );
+        this.toastService.successToast(this.translate.instant('user.userDataUpdated'));
       }),
       switchMap(() => this.getMe()),
-      catchError((error) => {
-        const msg =
-          error.error?.error?.message ??
-          this.translate.instant('user.userDataUpdateError');
+      catchError(error => {
+        const msg = error.error?.error?.message ?? this.translate.instant('user.userDataUpdateError');
         this.toastService.errorToast(msg);
         return throwError(() => new Error(msg));
-      }),
+      })
     );
   }
 
@@ -100,7 +76,7 @@ export class UserApiService extends ApiService {
         const msg = this.translate.instant('user.usersFetchError');
         this.toastService.errorToast(msg);
         return throwError(() => new Error(msg));
-      }),
+      })
     );
   }
 
@@ -111,17 +87,14 @@ export class UserApiService extends ApiService {
   updateUserBan(userId: string, ban: UserBanUpdate): Observable<User> {
     return this.put<User>(`users/${userId}`, ban).pipe(
       tap(() => {
-        const messageKey =
-          ban.banType == null ? 'user.userBanRemoved' : 'user.userBanApplied';
+        const messageKey = ban.banType == null ? 'user.userBanRemoved' : 'user.userBanApplied';
         this.toastService.successToast(this.translate.instant(messageKey));
       }),
-      catchError((error) => {
-        const msg =
-          error.error?.error?.message ||
-          this.translate.instant('user.updateBanError');
+      catchError(error => {
+        const msg = error.error?.error?.message || this.translate.instant('user.updateBanError');
         this.toastService.errorToast(msg);
         return throwError(() => new Error(msg));
-      }),
+      })
     );
   }
 }

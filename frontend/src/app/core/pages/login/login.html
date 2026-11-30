@@ -8,30 +8,44 @@
     </ng-template>
     <ng-template #content>
       <form (submit)="onLogin($event)" class="flex flex-col gap-4">
-        <app-input-field-signal-forms [formField]="loginForm.identifier" label="login.emailOrUsername" />
-        <app-input-field-signal-forms [formField]="loginForm.password" type="password" label="login.password" />
+        <app-input-field-signal-forms
+          [field]="loginForm.identifier"
+          label="login.emailOrUsername"
+        />
+        <app-input-field-signal-forms
+          [field]="loginForm.password"
+          type="password"
+          label="login.password"
+        />
 
-        <button pButton type="submit" size="large" class="w-full"
-          [disabled]="loginForm().invalid() || loginForm().submitting()">
+        <button
+          pButton
+          type="submit"
+          size="large"
+          class="w-full"
+          [disabled]="loginForm().invalid() || loginForm().submitting()"
+        >
           @if (loginForm().submitting()) {
-          <i class="pi pi-spin pi-spinner" pButtonIcon></i>
+            <i class="pi pi-spin pi-spinner" pButtonIcon></i>
           } @else {
-          <i class="pi pi-sign-in" pButtonIcon></i>
+            <i class="pi pi-sign-in" pButtonIcon></i>
           }
           <span pButtonLabel>{{ 'login.title' | translate }}</span>
         </button>
 
         @for (error of loginForm().errors(); track error.kind) {
-        <div>
-          <p-message severity="error" class="max-w-full">{{ error.message | translate }}</p-message>
-        </div>
+          <div>
+            <p-message severity="error" class="max-w-full">{{
+              error.message | translate
+            }}</p-message>
+          </div>
         }
       </form>
     </ng-template>
     <ng-template #footer>
       <div class="text-sm mt-1 flex flex-col justify-center items-center gap-4">
         <div class="">
-          <span class="mr-2 inline">{{ "login.noAccount" | translate }}</span>
+          <span class="mr-2 inline">{{ 'login.noAccount' | translate }}</span>
           <button pButton link (click)="onRegister()" class="linkBtn">
             <i pButtonIcon class="pi pi-user-plus"></i>
             <span pButtonLabel>{{ 'login.register' | translate }}</span>
@@ -39,7 +53,7 @@
         </div>
         <div class="text-sm italic text-center">
           <i class="pi pi-exclamation-triangle mr-1"></i>
-          {{ "login.demoAppInfo" | translate }}
+          {{ 'login.demoAppInfo' | translate }}
         </div>
         <button pButton link (click)="openPrivacyPolicy()" class="linkBtn">
           <i pButtonIcon class="pi pi-shield"></i>

@@ -38,8 +38,6 @@ describe('Table', () => {
       sortOrder: 1,
     });
 
-    expect(emitSpy).toHaveBeenCalledWith(
-      jasmine.objectContaining({ page: 2, sort: undefined }),
-    );
+    expect(emitSpy).toHaveBeenCalledWith(jasmine.objectContaining({ page: 2, sort: undefined }));
   });
 });

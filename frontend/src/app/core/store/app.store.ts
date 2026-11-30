@@ -19,7 +19,7 @@ const initialState: AppState = {
 
 export const AppStore = signalStore(
   withState<AppState>(initialState),
-  withMethods((store) => {
+  withMethods(store => {
     const themeService = inject(ThemeService);
     const languageService = inject(LanguageService);
     const translate = inject(TranslateService);
@@ -36,25 +36,18 @@ export const AppStore = signalStore(
         languageService.saveToStorage(lang);
         return translate.use(lang).pipe(
           switchMap(() => translate.get('primeng')),
-          tap((res: Translation) => primeng.setTranslation(res)),
+          tap((res: Translation) => primeng.setTranslation(res))
         );
       },
       initTheme() {
         const saved = themeService.getFromStorage();
-        const mode =
-          saved === Theme.DARK || saved === Theme.LIGHT ? saved : Theme.LIGHT;
+        const mode = saved === Theme.DARK || saved === Theme.LIGHT ? saved : Theme.LIGHT;
         this.setTheme(mode);
       },
       initLanguageAsync(): Observable<Translation> {
         const saved = languageService.getFromStorage();
-        const hadStored =
-          saved &&
-          Object.values(SupportedLanguages).includes(
-            saved as SupportedLanguages,
-          );
-        const lang: SupportedLanguages = hadStored
-          ? (saved as SupportedLanguages)
-          : languageService.getSystemLanguage();
+        const hadStored = saved && Object.values(SupportedLanguages).includes(saved as SupportedLanguages);
+        const lang: SupportedLanguages = hadStored ? (saved as SupportedLanguages) : languageService.getSystemLanguage();
         return this.setLanguage(lang);
       },
       toggleTheme() {
@@ -62,5 +55,5 @@ export const AppStore = signalStore(
         this.setTheme(mode);
       },
     };
-  }),
+  })
 );

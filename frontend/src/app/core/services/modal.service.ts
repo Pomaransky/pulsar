@@ -43,9 +43,7 @@ export class ModalService {
       return null;
     }
 
-    return Object.values(ModalType).includes(modalParam as ModalType)
-      ? (modalParam as ModalType)
-      : null;
+    return Object.values(ModalType).includes(modalParam as ModalType) ? (modalParam as ModalType) : null;
   }
 
   private updateQueryParam(modal: ModalType | null): void {

@@ -41,16 +41,9 @@ describe('Sidebar', () => {
   };
 
   beforeEach(async () => {
-    confirmationServiceSpy = jasmine.createSpyObj<ConfirmationService>(
-      'ConfirmationService',
-      ['confirm'],
-    );
-    authServiceSpy = jasmine.createSpyObj<AuthService>('AuthService', [
-      'logout',
-    ]);
-    modalServiceSpy = jasmine.createSpyObj<ModalService>('ModalService', [
-      'open',
-    ]);
+    confirmationServiceSpy = jasmine.createSpyObj<ConfirmationService>('ConfirmationService', ['confirm']);
+    authServiceSpy = jasmine.createSpyObj<AuthService>('AuthService', ['logout']);
+    modalServiceSpy = jasmine.createSpyObj<ModalService>('ModalService', ['open']);
 
     await TestBed.configureTestingModule({
       imports: [Sidebar],
@@ -74,10 +67,8 @@ describe('Sidebar', () => {
 
   it('should build translated and filtered menu items', () => {
     const items = component.items();
-    const usersItem = items.find((item) => item.label === 'menu.users');
-    const privacyItem = items.find(
-      (item) => item.label === 'menu.privacyPolicy',
-    );
+    const usersItem = items.find(item => item.label === 'menu.users');
+    const privacyItem = items.find(item => item.label === 'menu.privacyPolicy');
 
     expect(items.length).toBeGreaterThan(0);
     expect(usersItem?.visible).toBeFalse();
@@ -86,9 +77,7 @@ describe('Sidebar', () => {
 
   it('should open privacy modal from privacy item command', () => {
     const items = component.items();
-    const privacyItem = items.find(
-      (item) => item.label === 'menu.privacyPolicy',
-    );
+    const privacyItem = items.find(item => item.label === 'menu.privacyPolicy');
 
     privacyItem?.command?.({} as never);
 
@@ -153,8 +142,7 @@ describe('Sidebar', () => {
       target: document.createElement('button'),
     } as unknown as Event;
     component.logout(event);
-    const confirmConfig = confirmationServiceSpy.confirm.calls.mostRecent()
-      .args[0] as {
+    const confirmConfig = confirmationServiceSpy.confirm.calls.mostRecent().args[0] as {
       accept: () => void;
       reject: () => void;
     };

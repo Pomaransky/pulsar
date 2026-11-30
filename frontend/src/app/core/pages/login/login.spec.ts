@@ -18,13 +18,9 @@ describe('Login', () => {
   let modalServiceSpy: jasmine.SpyObj<ModalService>;
 
   beforeEach(async () => {
-    authServiceSpy = jasmine.createSpyObj<AuthService>('AuthService', [
-      'login',
-    ]);
+    authServiceSpy = jasmine.createSpyObj<AuthService>('AuthService', ['login']);
     routerSpy = jasmine.createSpyObj<Router>('Router', ['navigate']);
-    modalServiceSpy = jasmine.createSpyObj<ModalService>('ModalService', [
-      'open',
-    ]);
+    modalServiceSpy = jasmine.createSpyObj<ModalService>('ModalService', ['open']);
 
     TestBed.overrideComponent(Login, {
       set: {
@@ -38,9 +34,7 @@ describe('Login', () => {
         { provide: AuthService, useValue: authServiceSpy },
         {
           provide: AnalyticsService,
-          useValue: jasmine.createSpyObj<AnalyticsService>('AnalyticsService', [
-            'track',
-          ]),
+          useValue: jasmine.createSpyObj<AnalyticsService>('AnalyticsService', ['track']),
         },
         { provide: Router, useValue: routerSpy },
         { provide: ModalService, useValue: modalServiceSpy },
@@ -51,9 +45,7 @@ describe('Login', () => {
       ],
     }).compileComponents();
 
-    const analyticsService = TestBed.inject(
-      AnalyticsService,
-    ) as jasmine.SpyObj<AnalyticsService>;
+    const analyticsService = TestBed.inject(AnalyticsService) as jasmine.SpyObj<AnalyticsService>;
     analyticsService.track.and.returnValue(of({ ok: true }));
 
     fixture = TestBed.createComponent(Login);
@@ -77,10 +69,7 @@ describe('Login', () => {
   });
 
   it('should login and finalize loading state when form is valid', () => {
-    const cdrSpy = spyOn(
-      (component as never as { cdr: { detectChanges: () => void } }).cdr,
-      'detectChanges',
-    );
+    const cdrSpy = spyOn((component as never as { cdr: { detectChanges: () => void } }).cdr, 'detectChanges');
     authServiceSpy.login.and.returnValue(of({} as AuthResponse));
     component.loginForm.setValue({
       identifier: 'user@example.com',
@@ -98,13 +87,8 @@ describe('Login', () => {
   });
 
   it('should set error message on login error and finalize loading state', () => {
-    const cdrSpy = spyOn(
-      (component as never as { cdr: { detectChanges: () => void } }).cdr,
-      'detectChanges',
-    );
-    authServiceSpy.login.and.returnValue(
-      throwError(() => ({ message: 'Invalid credentials' })),
-    );
+    const cdrSpy = spyOn((component as never as { cdr: { detectChanges: () => void } }).cdr, 'detectChanges');
+    authServiceSpy.login.and.returnValue(throwError(() => ({ message: 'Invalid credentials' })));
     component.loginForm.setValue({
       identifier: 'user@example.com',
       password: 'secret123',

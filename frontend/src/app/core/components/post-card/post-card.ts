@@ -1,10 +1,4 @@
-﻿import {
-  Component,
-  DestroyRef,
-  inject,
-  Input,
-  signal,
-} from '@angular/core';
+﻿import { Component, DestroyRef, inject, Input, signal } from '@angular/core';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -23,16 +17,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-post-card',
-  imports: [
-    DatePipe,
-    DateFromNowPipe,
-    NgTemplateOutlet,
-    CardModule,
-    Avatar,
-    RichTextToPlainPipe,
-    TooltipModule,
-    TranslateModule,
-  ],
+  imports: [DatePipe, DateFromNowPipe, NgTemplateOutlet, CardModule, Avatar, RichTextToPlainPipe, TooltipModule, TranslateModule],
   templateUrl: './post-card.html',
   styleUrl: './post-card.scss',
 })
@@ -67,18 +52,12 @@ export class PostCard {
       .toggleLike(this.post.documentId)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        tap(({ liked, likesTotal }) =>
-          this.postsStore.patchPostLike(
-            this.post.documentId,
-            liked,
-            likesTotal,
-          ),
-        ),
+        tap(({ liked, likesTotal }) => this.postsStore.patchPostLike(this.post.documentId, liked, likesTotal)),
         catchError((error: Error) => {
           this.toastService.errorToast(error.message);
           return EMPTY;
         }),
-        finalize(() => this.isTogglingLike.set(false)),
+        finalize(() => this.isTogglingLike.set(false))
       )
       .subscribe();
   }

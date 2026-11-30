@@ -1,12 +1,4 @@
-import {
-  Directive,
-  ElementRef,
-  EventEmitter,
-  inject,
-  OnDestroy,
-  OnInit,
-  Output,
-} from '@angular/core';
+import { Directive, ElementRef, EventEmitter, inject, OnDestroy, OnInit, Output } from '@angular/core';
 
 @Directive({
   selector: '[appInfiniteScroll]',
@@ -20,13 +12,13 @@ export class InfiniteScrollDirective implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.observer = new IntersectionObserver(
-      (entries) => {
+      entries => {
         const [entry] = entries;
         if (entry?.isIntersecting) {
           this.appInfiniteScroll.emit();
         }
       },
-      { rootMargin: '200px', threshold: 0 },
+      { rootMargin: '200px', threshold: 0 }
     );
     this.observer.observe(this.el.nativeElement);
   }
