@@ -1,18 +1,24 @@
-<p-floatlabel variant="in">
-  @if (type() === 'password') {
+<p-floatlabel [variant]="floatLabelVariant()">
   <p-iconfield>
-    <input pInputPassword [(mask)]="passwordMask" [value]="value()" [disabled]="disabled()"
-      [class.p-invalid]="showError()" class="w-full" (input)="onInput($event)" (blur)="touched.set(true)" [id]="id()" />
+    @if (type() === 'password') {
+    <input pInputPassword [formField]="textField" [(mask)]="passwordMask" [class.p-invalid]="showError()" class="w-full"
+      [id]="id()" [attr.placeholder]="placeholder()" />
     <p-inputicon [class]="passwordMask ? 'pi pi-eye' : 'pi pi-eye-slash'" class="cursor-pointer"
       (click)="togglePasswordMask()" />
+    } @else if (type() === 'textarea') {
+    <textarea pTextarea [formField]="textField" [rows]="rows()" [class.p-invalid]="showError()"
+      class="w-full resize-none" [id]="id()" [attr.placeholder]="placeholder()"></textarea>
+    } @else if (type() === 'select') {
+    <p-select [formField]="selectField" [options]="options()" optionLabel="label" optionValue="value"
+      [class.p-invalid]="showError()" [inputId]="id()" class="w-full" [appendTo]="'body'" />
+    } @else {
+    @if (icon()) {
+    <p-inputicon [class]="'cursor-pointer pi pi-' + icon()" />
+    }
+    <input pInputText [formField]="textField" [type]="type()" [class.p-invalid]="showError()" class="w-full" [id]="id()"
+      [attr.placeholder]="placeholder()" />
+    }
   </p-iconfield>
-  } @else if(type() === 'textarea') {
-  <textarea pTextarea [rows]="rows()" [value]="value()" [disabled]="disabled()" [class.p-invalid]="showError()"
-    class="w-full resize-none" (input)="onInput($event)" (blur)="touched.set(true)" [id]="id()"></textarea>
-  } @else {
-  <input pInputText [type]="type()" [value]="value()" [disabled]="disabled()" [class.p-invalid]="showError()"
-    class="w-full" (input)="onInput($event)" (blur)="touched.set(true)" [id]="id()" />
-  }
 
   @if (label()) {
   <label [for]="id()">{{ label() | translate }}</label>

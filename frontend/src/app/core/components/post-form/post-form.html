@@ -2,7 +2,7 @@
   <div
     class="post-composer rounded-lg border border-violet-200 dark:border-slate-700 overflow-hidden bg-surface-0 dark:bg-slate-950">
     <div class="post-composer__input relative">
-      <app-input-field-signal-forms [formField]="postForm.content" type="textarea" [rows]="rows" [label]="label" />
+      <app-input-field-signal-forms [field]="postForm.content" type="textarea" [rows]="rows" [label]="label" />
       @if (selectedMedia(); as file) {
       <div class="relative bg-surface-0 dark:bg-slate-950">
         <img [src]="previewUrl()" [alt]="file.name" class="w-full h-auto object-cover object-top" />

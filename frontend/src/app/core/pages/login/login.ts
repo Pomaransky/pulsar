@@ -14,12 +14,12 @@ import { Settings } from '../../components/settings/settings';
 import { TranslateModule } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ModalService } from '../../services/modal.service';
-import { form, required, FormField, minLength, submit } from '@angular/forms/signals'
+import { form, required, minLength, submit } from '@angular/forms/signals'
 import { InputFieldSignalForms } from '../../components/input-field-signal-forms/input-field-signal-forms';
 
 @Component({
   selector: 'app-login',
-  imports: [ButtonModule, FormField, MessageModule, CardModule, Settings, TranslateModule, InputFieldSignalForms],
+  imports: [ButtonModule, MessageModule, CardModule, Settings, TranslateModule, InputFieldSignalForms],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })

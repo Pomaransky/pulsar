@@ -1,27 +1,28 @@
 import {
+  ChangeDetectorRef,
   Component,
+  DestroyRef,
   EventEmitter,
   Input,
   OnChanges,
   OnInit,
   Output,
   SimpleChanges,
+  inject,
+  signal,
 } from '@angular/core';
-import { Subject } from 'rxjs';
-import { debounceTime } from 'rxjs/operators';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ChangeDetectorRef, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { form } from '@angular/forms/signals';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
 import { Menu } from 'primeng/menu';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
-import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
-import { TableColumn, RowActionItem, TableLoadParams } from '../../models';
+import { debounceTime, distinctUntilChanged, skip } from 'rxjs/operators';
+import { RowActionItem, TableColumn, TableLoadParams } from '../../models';
+import { InputFieldSignalForms } from '../input-field-signal-forms/input-field-signal-forms';
 import { TableCell } from './components/table-cell/table-cell';
-import { InputField } from '../input-field/input-field';
-import { CardModule } from 'primeng/card';
-import { TranslateService } from '@ngx-translate/core';
 
 const SEARCH_DEBOUNCE_MS = 500;
 
@@ -32,10 +33,9 @@ const SEARCH_DEBOUNCE_MS = 500;
     ButtonModule,
     Menu,
     TableCell,
-    FormsModule,
-    InputField,
     CardModule,
     TranslateModule,
+    InputFieldSignalForms,
   ],
   templateUrl: './table.html',
   styleUrl: './table.scss',
@@ -64,24 +64,27 @@ export class Table<T = unknown> implements OnChanges, OnInit {
     { rowRef: T; items: MenuItem[] }
   >();
 
-  private filterSubject = new Subject<string>();
+  readonly filterValue = signal('');
+  readonly filterField = form(this.filterValue);
+  private readonly filterValue$ = toObservable(this.filterValue);
 
   sortField: string | undefined = undefined;
   sortOrderNg: number | undefined = undefined;
-  filterValue = '';
   private lastEmittedParams: TableLoadParams | null = null;
 
   ngOnInit(): void {
-    this.filterSubject
+    this.filterValue$
       .pipe(
+        skip(1),
         debounceTime(SEARCH_DEBOUNCE_MS),
+        distinctUntilChanged(),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe((value: string) => {
-        this.filterValue = value.trim();
+      .subscribe(() => {
         this.cdr.markForCheck();
         this.emitLoad(1);
       });
+
     this.translate.onLangChange
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
@@ -104,11 +107,6 @@ export class Table<T = unknown> implements OnChanges, OnInit {
     this.emitLoad(page);
   }
 
-  onSearchInput(value: string): void {
-    this.filterValue = value;
-    this.filterSubject.next(value);
-  }
-
   private emitLoad(page: number): void {
     const order: 'asc' | 'desc' | undefined =
       this.sortOrderNg === 1
@@ -123,13 +121,16 @@ export class Table<T = unknown> implements OnChanges, OnInit {
     const filterKeys = this.columns
       .filter((c) => c.filterable)
       .map((c) => c.key);
+
+    const trimmedFilter = this.filterValue().trim();
     const filter =
-      this.filterValue || filterKeys.length
+      trimmedFilter || filterKeys.length
         ? {
-            filter: this.filterValue || undefined,
+            filter: trimmedFilter || undefined,
             filterKeys: filterKeys.length ? filterKeys : undefined,
           }
         : undefined;
+
     const params: TableLoadParams = {
       page,
       pageSize: this.pageSize,
