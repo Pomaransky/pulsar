@@ -1,11 +1,10 @@
 <p-card>
   @if (showSearch) {
     <div class="flex justify-end mb-2">
-      <app-input-field-signal-forms 
-        [ngModel]="filterValue" 
-        [placeholder]="searchPlaceholder | translate" 
-        (ngModelChange)="onSearchInput($event)" 
-        icon="search" 
+      <app-input-field-signal-forms
+        [field]="filterField"
+        [label]="searchPlaceholder"
+        icon="search"
         floatLabelVariant="on" />
     </div>
   }

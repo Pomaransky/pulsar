@@ -41,8 +41,7 @@ interface RegisterForm {
     MessageModule,
     TranslateModule,
     Settings,
-    InputFieldSignalForms,
-    FormField
+    InputFieldSignalForms
   ],
   templateUrl: './register.html',
   styleUrl: './register.scss',

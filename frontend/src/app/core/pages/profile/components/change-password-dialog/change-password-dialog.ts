@@ -9,7 +9,7 @@ import { Dialog } from '../../../../components';
 import { ButtonModule } from 'primeng/button';
 import { AuthService } from '../../../../services/auth-service';
 import { InputFieldSignalForms } from '../../../../components/input-field-signal-forms/input-field-signal-forms';
-import { form, FormField, minLength, pattern, required, submit } from '@angular/forms/signals';
+import { form, minLength, pattern, required, submit } from '@angular/forms/signals';
 import { fieldsMatchValidator } from '../../../../validators/fields-match.validator';
 import { firstValueFrom } from 'rxjs';
 import { ChangePassword } from '../../../../models/auth';
@@ -24,7 +24,6 @@ const initialFormModel = { currentPassword: '', password: "", passwordConfirmati
     ButtonModule,
     TranslateModule,
     InputFieldSignalForms,
-    FormField,
     MessageModule
   ],
   templateUrl: './change-password-dialog.html',

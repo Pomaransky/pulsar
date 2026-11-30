@@ -8,8 +8,8 @@
     </ng-template>
     <ng-template #content>
       <form (submit)="onLogin($event)" class="flex flex-col gap-4">
-        <app-input-field-signal-forms [formField]="loginForm.identifier" label="login.emailOrUsername" />
-        <app-input-field-signal-forms [formField]="loginForm.password" type="password" label="login.password" />
+        <app-input-field-signal-forms [field]="loginForm.identifier" label="login.emailOrUsername" />
+        <app-input-field-signal-forms [field]="loginForm.password" type="password" label="login.password" />
 
         <button pButton type="submit" size="large" class="w-full"
           [disabled]="loginForm().invalid() || loginForm().submitting()">

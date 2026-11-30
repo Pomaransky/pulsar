@@ -15,7 +15,7 @@ import {
 } from 'primeng/fileupload';
 import { FileValidationService } from '../../services/file-validation.service';
 import { Tooltip } from 'primeng/tooltip';
-import { form, maxLength, FormField, required, submit } from '@angular/forms/signals';
+import { form, maxLength, required, submit } from '@angular/forms/signals';
 import { InputFieldSignalForms } from '../input-field-signal-forms/input-field-signal-forms';
 
 export interface PostFormSubmit {
@@ -33,8 +33,7 @@ export const ACCEPT_FILE_TYPES = ['image/jpeg', 'image/png', 'image/gif'];
     ButtonModule,
     FileUploadModule,
     TranslateModule,
-    Tooltip,
-    FormField
+    Tooltip
   ],
   templateUrl: './post-form.html',
   styleUrl: './post-form.scss',
