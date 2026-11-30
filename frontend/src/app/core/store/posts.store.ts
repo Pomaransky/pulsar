@@ -1,12 +1,5 @@
 ﻿import { computed, inject } from '@angular/core';
-import {
-  patchState,
-  signalStore,
-  withComputed,
-  withMethods,
-  withProps,
-  withState,
-} from '@ngrx/signals';
+import { patchState, signalStore, withComputed, withMethods, withProps, withState } from '@ngrx/signals';
 import { Paginated, Post, TableLoadParams } from '../models';
 import { emptyPaginated } from '../utils/empty-paginated';
 import { rxResource, toObservable } from '@angular/core/rxjs-interop';
@@ -43,16 +36,10 @@ const initialState: PostsState = {
   currentPostId: undefined,
 };
 
-function patchPostInList(
-  posts: Paginated<Post>,
-  postDocumentId: string,
-  patch: Partial<Post>,
-): Paginated<Post> {
+function patchPostInList(posts: Paginated<Post>, postDocumentId: string, patch: Partial<Post>): Paginated<Post> {
   return {
     ...posts,
-    data: posts.data.map((post) =>
-      post.documentId === postDocumentId ? { ...post, ...patch } : post,
-    ),
+    data: posts.data.map(post => (post.documentId === postDocumentId ? { ...post, ...patch } : post)),
   };
 }
 
@@ -73,13 +60,11 @@ export const PostsStore = signalStore(
       const { page, pageCount, total } = posts().data.meta.pagination;
       return page < pageCount && total > 0;
     }),
-    currentPost: computed(() =>
-      _currentPostResource.hasValue() ? _currentPostResource.value() : null,
-    ),
+    currentPost: computed(() => (_currentPostResource.hasValue() ? _currentPostResource.value() : null)),
     isCurrentPostLoading: _currentPostResource.isLoading,
     currentPostError: _currentPostResource.error,
   })),
-  withMethods((store) => ({
+  withMethods(store => ({
     resetPostsLoadParams() {
       patchState(store, {
         posts: { ...store.posts(), lastLoadParams: DEFAULT_POSTS_LOAD_PARAMS },
@@ -88,8 +73,8 @@ export const PostsStore = signalStore(
     addPosts(posts: Paginated<Post>) {
       const current = store.posts().data;
       const params = store.posts().lastLoadParams;
-      const existingIds = new Set(current.data.map((p) => p.documentId));
-      const newPosts = posts.data.filter((p) => !existingIds.has(p.documentId));
+      const existingIds = new Set(current.data.map(p => p.documentId));
+      const newPosts = posts.data.filter(p => !existingIds.has(p.documentId));
       const merged: Paginated<Post> = {
         ...current,
         data: [...current.data, ...newPosts],
@@ -166,27 +151,25 @@ export const PostsStore = signalStore(
       }
     },
   })),
-  withMethods((store) => {
+  withMethods(store => {
     const postApi = inject(PostApi);
 
     const fetchPosts = rxMethod<{ query: PostsQuery; params: TableLoadParams }>(
       pipe(
         tap(() => store.setPostsLoading(true)),
         switchMap(({ query, params }) =>
-          postApi
-            .getPosts(params, query.parentDocumentId, query.authorDocumentId)
-            .pipe(
-              tap((posts) => {
-                store.addPosts(posts);
-                store.setPostsLoading(false);
-              }),
-              catchError(() => {
-                store.setPostsLoading(false);
-                return EMPTY;
-              }),
-            ),
-        ),
-      ),
+          postApi.getPosts(params, query.parentDocumentId, query.authorDocumentId).pipe(
+            tap(posts => {
+              store.addPosts(posts);
+              store.setPostsLoading(false);
+            }),
+            catchError(() => {
+              store.setPostsLoading(false);
+              return EMPTY;
+            })
+          )
+        )
+      )
     );
 
     return {
@@ -201,5 +184,5 @@ export const PostsStore = signalStore(
         fetchPosts({ query, params: { ...params, page: params.page + 1 } });
       },
     };
-  }),
+  })
 );

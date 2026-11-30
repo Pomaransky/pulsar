@@ -13,9 +13,7 @@ describe('PostCard', () => {
   let component: PostCard;
   let fixture: ComponentFixture<PostCard>;
   let router: jasmine.SpyObj<Pick<Router, 'navigate'>>;
-  let postsStore: jasmine.SpyObj<
-    Pick<InstanceType<typeof PostsStore>, 'patchPostLike'>
-  >;
+  let postsStore: jasmine.SpyObj<Pick<InstanceType<typeof PostsStore>, 'patchPostLike'>>;
 
   const mockPost: Post = {
     id: 1,
@@ -73,10 +71,7 @@ describe('PostCard', () => {
     it('should navigate to post detail', () => {
       component.navigateToPost(mockPost);
 
-      expect(router.navigate).toHaveBeenCalledWith([
-        '/post',
-        mockPost.documentId,
-      ]);
+      expect(router.navigate).toHaveBeenCalledWith(['/post', mockPost.documentId]);
     });
   });
 });

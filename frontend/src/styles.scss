@@ -1,9 +1,9 @@
 /* You can add global styles to this file, and also import other style files */
-@use "primeicons/primeicons.css";
-@use "tailwindcss";
+@use 'primeicons/primeicons.css';
+@use 'tailwindcss';
 
-@use "./app/core/styles/primeng-custom/p-button.scss";
-@use "./app/core/styles/primeng-custom/p-tabs.scss";
+@use './app/core/styles/primeng-custom/p-button.scss';
+@use './app/core/styles/primeng-custom/p-tabs.scss';
 
 @plugin "tailwindcss-primeui";
 @layer theme, base, components, primeng, utilities;

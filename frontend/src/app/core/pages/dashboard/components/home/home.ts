@@ -1,10 +1,4 @@
-import {
-  Component,
-  DestroyRef,
-  inject,
-  OnInit,
-  viewChild,
-} from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UserStore } from '../../../../store/user.store';
 import { PostsStore } from '../../../../store/posts.store';
@@ -33,18 +27,14 @@ export class Home implements OnInit {
     this.titleService.setTitle(PageTitle.PULSAR);
   }
 
-  onPostSubmit(payload: {
-    content: string;
-    parentDocumentId?: string;
-    media?: File;
-  }): void {
+  onPostSubmit(payload: { content: string; parentDocumentId?: string; media?: File }): void {
     const user = this.userStore.me.data();
     if (!user) return;
     this.postService
       .addPost(payload.content, payload.parentDocumentId, payload.media)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (post) => {
+        next: post => {
           this.postsStore.prependPost(post, payload.parentDocumentId);
           this.postFormRef().reset();
         },

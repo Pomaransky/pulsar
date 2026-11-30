@@ -68,7 +68,7 @@
                 : 'text-red-600'
           "
         />
-        @if (userData.banType === "time" && userData.banExpiresAt) {
+        @if (userData.banType === 'time' && userData.banExpiresAt) {
           <app-data-row
             [label]="'users.ban.expiresAt' | translate"
             [value]="(userData.banExpiresAt | date: 'dd/MM/yyyy HH:mm') || '-'"

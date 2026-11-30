@@ -1,10 +1,5 @@
 import { DatePipe } from '@angular/common';
-import {
-  Component,
-  DestroyRef,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { User } from '../../../../models/auth/user.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UserApiService } from '../../../../services/user-api-service';
@@ -15,15 +10,7 @@ import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'app-details-dialog',
-  imports: [
-    Dialog,
-    Spinner,
-    ButtonModule,
-    DataRow,
-    Avatar,
-    TranslateModule,
-    DatePipe,
-  ],
+  imports: [Dialog, Spinner, ButtonModule, DataRow, Avatar, TranslateModule, DatePipe],
   templateUrl: './details-dialog.html',
   styleUrl: './details-dialog.scss',
 })
@@ -39,13 +26,13 @@ export class DetailsDialog {
     this.userApiService
       .getUser(id.toString())
       .pipe(
-        tap((user) => {
+        tap(user => {
           this.user.set(user);
         }),
         finalize(() => {
           this.isLoading.set(false);
         }),
-        takeUntilDestroyed(this.destroyRef),
+        takeUntilDestroyed(this.destroyRef)
       )
       .subscribe();
     this.visible.set(true);

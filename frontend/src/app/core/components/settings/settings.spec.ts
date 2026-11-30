@@ -7,9 +7,7 @@ import { Settings } from './settings';
 describe('Settings', () => {
   let component: Settings;
   let fixture: ComponentFixture<Settings>;
-  let appStore: jasmine.SpyObj<
-    Pick<InstanceType<typeof AppStore>, 'setTheme' | 'setLanguage'>
-  > & {
+  let appStore: jasmine.SpyObj<Pick<InstanceType<typeof AppStore>, 'setTheme' | 'setLanguage'>> & {
     theme: () => Theme;
     language: () => SupportedLanguages;
   };
@@ -66,11 +64,11 @@ describe('Settings', () => {
     it('should subscribe to setLanguage observable', () => {
       let subscribed = false;
       appStore.setLanguage.and.returnValue(
-        new Observable((subscriber) => {
+        new Observable(subscriber => {
           subscribed = true;
           subscriber.next(null);
           subscriber.complete();
-        }),
+        })
       );
 
       component.onLanguageChange(SupportedLanguages.EN);

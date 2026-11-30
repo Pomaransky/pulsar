@@ -1,15 +1,5 @@
-import {
-  Component,
-  DestroyRef,
-  OnInit,
-  inject,
-} from '@angular/core';
-import {
-  ActivatedRoute,
-  NavigationEnd,
-  Router,
-  RouterOutlet,
-} from '@angular/router';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { ToastModule } from 'primeng/toast';
 import { TranslateModule } from '@ngx-translate/core';
 import { Dialog, PrivacyPolicyContent } from './core/components';
@@ -20,13 +10,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-root',
-  imports: [
-    RouterOutlet,
-    ToastModule,
-    TranslateModule,
-    Dialog,
-    PrivacyPolicyContent,
-  ],
+  imports: [RouterOutlet, ToastModule, TranslateModule, Dialog, PrivacyPolicyContent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   host: {
@@ -48,8 +32,8 @@ export class App implements OnInit {
 
     this.router.events
       .pipe(
-        filter((event) => event instanceof NavigationEnd),
-        takeUntilDestroyed(this.destroyRef),
+        filter(event => event instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef)
       )
       .subscribe(() => this.syncModalFromRoute());
   }
@@ -59,15 +43,11 @@ export class App implements OnInit {
   }
 
   private syncModalFromRoute(): void {
-    const modalParam = this.activatedRoute.snapshot.queryParamMap.get(
-      this.modalService.queryParam,
-    );
+    const modalParam = this.activatedRoute.snapshot.queryParamMap.get(this.modalService.queryParam);
     this.modalService.syncFromRoute(modalParam);
   }
 
   private checkIsMobileViewport(): boolean {
-    return typeof window !== 'undefined'
-      ? window.innerWidth < this.mobileBreakpoint
-      : false;
+    return typeof window !== 'undefined' ? window.innerWidth < this.mobileBreakpoint : false;
   }
 }

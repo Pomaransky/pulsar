@@ -14,16 +14,8 @@ export class LikeApi extends ApiService {
     return this.post<{ data: LikeToggleResponse }>('likes/toggle', {
       postDocumentId,
     }).pipe(
-      map((res) => res.data),
-      catchError((error) =>
-        throwError(
-          () =>
-            new Error(
-              error?.error?.message ||
-                this.translate.instant('posts.likeToggleError'),
-            ),
-        ),
-      ),
+      map(res => res.data),
+      catchError(error => throwError(() => new Error(error?.error?.message || this.translate.instant('posts.likeToggleError'))))
     );
   }
 }

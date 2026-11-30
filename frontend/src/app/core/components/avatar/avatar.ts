@@ -16,9 +16,7 @@ export class Avatar {
     const firstNameLetter = this.userData.firstName?.charAt(0) ?? '';
     const lastNameLetter = this.userData.lastName?.charAt(0) ?? '';
 
-    return firstNameLetter && lastNameLetter
-      ? firstNameLetter + lastNameLetter
-      : this.userData.username.charAt(0);
+    return firstNameLetter && lastNameLetter ? firstNameLetter + lastNameLetter : this.userData.username.charAt(0);
   }
 
   get url(): string | null {

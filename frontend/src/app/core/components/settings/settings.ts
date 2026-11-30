@@ -1,9 +1,4 @@
-import {
-  Component,
-  DestroyRef,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DrawerModule } from 'primeng/drawer';
@@ -21,14 +16,7 @@ interface LanguageOption {
 
 @Component({
   selector: 'app-settings',
-  imports: [
-    ButtonModule,
-    DrawerModule,
-    SelectModule,
-    ToggleSwitchModule,
-    FormsModule,
-    TranslateModule,
-  ],
+  imports: [ButtonModule, DrawerModule, SelectModule, ToggleSwitchModule, FormsModule, TranslateModule],
   templateUrl: './settings.html',
   styleUrl: './settings.scss',
 })
@@ -50,9 +38,6 @@ export class Settings {
   }
 
   onLanguageChange(lang: SupportedLanguages): void {
-    this.appStore
-      .setLanguage(lang)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe();
+    this.appStore.setLanguage(lang).pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
   }
 }

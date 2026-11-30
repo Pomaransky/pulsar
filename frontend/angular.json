@@ -95,11 +95,7 @@
             "inlineStyleLanguage": "scss",
             "polyfills": ["zone.js"],
             "codeCoverage": true,
-            "codeCoverageExclude": [
-              "src/main.ts",
-              "src/test.ts",
-              "src/**/*.spec.ts"
-            ],
+            "codeCoverageExclude": ["src/main.ts", "src/test.ts", "src/**/*.spec.ts"],
             "assets": [
               {
                 "glob": "**/*",

@@ -25,11 +25,7 @@ export class ToastService {
     });
   }
 
-  customToast(
-    severity: 'success' | 'error',
-    summary: string,
-    detail: string,
-  ): void {
+  customToast(severity: 'success' | 'error', summary: string, detail: string): void {
     this.messageService.add({
       severity,
       summary,

@@ -1,28 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FileUpload } from 'primeng/fileupload';
 import { FileValidationService } from '../../services/file-validation.service';
-import {
-  ACCEPT_FILE_TYPES,
-  MAX_FILE_SIZE,
-  PostForm,
-  PostFormSubmit,
-} from './post-form';
+import { ACCEPT_FILE_TYPES, MAX_FILE_SIZE, PostForm, PostFormSubmit } from './post-form';
 
 describe('PostForm', () => {
   let component: PostForm;
   let fixture: ComponentFixture<PostForm>;
   let emitted: PostFormSubmit | undefined;
-  let fileValidation: jasmine.SpyObj<
-    Pick<FileValidationService, 'validateFile'>
-  >;
+  let fileValidation: jasmine.SpyObj<Pick<FileValidationService, 'validateFile'>>;
   let mediaUploadClear: jasmine.Spy;
 
   const validFileType = ACCEPT_FILE_TYPES[0];
-  const validFile = new File(
-    ['content'],
-    `test.${validFileType.split('/').pop()}`,
-    { type: validFileType },
-  );
+  const validFile = new File(['content'], `test.${validFileType.split('/').pop()}`, { type: validFileType });
 
   function setupMediaUpload(): void {
     mediaUploadClear = jasmine.createSpy('clear');
@@ -32,9 +21,7 @@ describe('PostForm', () => {
   }
 
   beforeEach(async () => {
-    fileValidation = jasmine.createSpyObj('FileValidationService', [
-      'validateFile',
-    ]);
+    fileValidation = jasmine.createSpyObj('FileValidationService', ['validateFile']);
     fileValidation.validateFile.and.returnValue(true);
 
     TestBed.overrideComponent(PostForm, {
@@ -51,7 +38,7 @@ describe('PostForm', () => {
     fixture = TestBed.createComponent(PostForm);
     component = fixture.componentInstance;
     emitted = undefined;
-    component.submitForm.subscribe((value) => {
+    component.submitForm.subscribe(value => {
       emitted = value;
     });
     fixture.detectChanges();
@@ -155,9 +142,7 @@ describe('PostForm', () => {
     });
 
     it('should set selected media and preview url when validation passes', () => {
-      const createObjectURLSpy = spyOn(URL, 'createObjectURL').and.returnValue(
-        'blob:test',
-      );
+      const createObjectURLSpy = spyOn(URL, 'createObjectURL').and.returnValue('blob:test');
 
       component.onMediaSelect({ files: [validFile] });
 

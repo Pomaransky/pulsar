@@ -12,8 +12,6 @@ interface TrackEventResponse {
 })
 export class AnalyticsService extends ApiService {
   track(eventType: AnalyticsEventType): Observable<TrackEventResponse> {
-    return this.post<TrackEventResponse>('analytics/track', { eventType }).pipe(
-      catchError(() => EMPTY),
-    );
+    return this.post<TrackEventResponse>('analytics/track', { eventType }).pipe(catchError(() => EMPTY));
   }
 }

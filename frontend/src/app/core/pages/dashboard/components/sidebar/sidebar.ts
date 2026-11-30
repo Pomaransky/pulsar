@@ -1,17 +1,9 @@
-import {
-  Component,
-  inject,
-  OnInit,
-  computed,
-} from '@angular/core';
+import { Component, inject, OnInit, computed } from '@angular/core';
 import { MenuModule } from 'primeng/menu';
 import { DividerModule } from 'primeng/divider';
 import { ButtonModule } from 'primeng/button';
 import { ConfirmationService } from 'primeng/api';
-import {
-  menuItems,
-  MenuItemWithPermissions,
-} from '../../../../constants/menu-items.const';
+import { menuItems, MenuItemWithPermissions } from '../../../../constants/menu-items.const';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '../../../../services/auth-service';
 import { ModalService } from '../../../../services/modal.service';
@@ -23,14 +15,7 @@ import { Spinner } from '../../../../components';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [
-    MenuModule,
-    DividerModule,
-    ButtonModule,
-    Settings,
-    TranslateModule,
-    Spinner,
-  ],
+  imports: [MenuModule, DividerModule, ButtonModule, Settings, TranslateModule, Spinner],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
   host: {
