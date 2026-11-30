@@ -68,7 +68,7 @@
         </div>
         <p>
           @if (isMainPost) {
-            {{ postItem.createdAt | date: "dd/MM/yyyy HH:mm" }}
+            {{ postItem.createdAt | date: 'dd/MM/yyyy HH:mm' }}
           } @else {
             <span
               pTooltip="{{ postItem.createdAt | date: 'dd/MM/yyyy HH:mm' }}"

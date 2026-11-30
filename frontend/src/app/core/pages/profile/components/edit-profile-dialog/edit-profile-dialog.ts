@@ -1,14 +1,8 @@
-import {
-  Component,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { UserApiService } from '../../../../services/user-api-service';
 import { UserStore } from '../../../../store/user.store';
-import {
-  ReactiveFormsModule,
-} from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { DeepSignal } from '@ngrx/signals';
 import { User } from '../../../../models/auth/user.model';
@@ -28,15 +22,7 @@ const initialFormModel: EditForm = {
 
 @Component({
   selector: 'app-edit-profile-dialog',
-  imports: [
-    Dialog,
-    ButtonModule,
-    ReactiveFormsModule,
-    TranslateModule,
-    InputFieldSignalForms,
-    FormField,
-    DatePicker
-  ],
+  imports: [Dialog, ButtonModule, ReactiveFormsModule, TranslateModule, InputFieldSignalForms, FormField, DatePicker],
   templateUrl: './edit-profile-dialog.html',
   styleUrl: './edit-profile-dialog.scss',
 })
@@ -47,15 +33,15 @@ export class EditProfileDialog {
   visible = signal<boolean>(false);
   user: DeepSignal<User | null> = this.userStore.me.data;
 
-  editFormModel = signal<EditForm>(initialFormModel)
-  editForm = form(this.editFormModel, (schemaPath) => {
+  editFormModel = signal<EditForm>(initialFormModel);
+  editForm = form(this.editFormModel, schemaPath => {
     maxLength(schemaPath.aboutMe, 255, { message: 'editProfileValidations.aboutMeMaxLength' });
   });
 
   showDialog(): void {
     const currentUser = this.user();
     if (currentUser) {
-      this.editFormModel.update(_ => ({
+      this.editFormModel.update(() => ({
         firstName: currentUser.firstName || '',
         lastName: currentUser.lastName || '',
         birthDate: currentUser.birthDate ? new Date(currentUser.birthDate) : null,
@@ -72,7 +58,7 @@ export class EditProfileDialog {
       return;
     }
 
-    await submit(this.editForm, async (f) => {
+    await submit(this.editForm, async f => {
       try {
         const formValue = f().value();
         await firstValueFrom(this.userApiService.editMe({ id: user.id, ...formValue }));
@@ -83,7 +69,7 @@ export class EditProfileDialog {
           {
             field: f,
             kind: 'auth',
-            message: err instanceof Error && err.message || 'editProfile.editProfileError',
+            message: (err instanceof Error && err.message) || 'editProfile.editProfileError',
           },
         ];
       }

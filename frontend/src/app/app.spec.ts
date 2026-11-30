@@ -1,12 +1,6 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import {
-  ActivatedRoute,
-  Event as RouterEvent,
-  NavigationEnd,
-  Router,
-  convertToParamMap,
-} from '@angular/router';
+import { ActivatedRoute, Event as RouterEvent, NavigationEnd, Router, convertToParamMap } from '@angular/router';
 import { Subject } from 'rxjs';
 import { App } from './app';
 import { ModalService } from './core/services/modal.service';
@@ -20,11 +14,9 @@ describe('App', () => {
 
   beforeEach(async () => {
     routerEvents$ = new Subject<RouterEvent>();
-    modalServiceSpy = jasmine.createSpyObj<ModalService>(
-      'ModalService',
-      ['isOpen', 'onDialogVisibleChange', 'syncFromRoute'],
-      { queryParam: 'modal' },
-    );
+    modalServiceSpy = jasmine.createSpyObj<ModalService>('ModalService', ['isOpen', 'onDialogVisibleChange', 'syncFromRoute'], {
+      queryParam: 'modal',
+    });
     modalServiceSpy.isOpen.and.returnValue(false);
 
     activatedRouteStub = {

@@ -6,18 +6,13 @@ import { PostsList } from './posts-list';
 describe('PostsList', () => {
   let component: PostsList;
   let fixture: ComponentFixture<PostsList>;
-  let postsStore: jasmine.SpyObj<
-    Pick<InstanceType<typeof PostsStore>, 'loadPosts' | 'loadMorePosts'>
-  >;
+  let postsStore: jasmine.SpyObj<Pick<InstanceType<typeof PostsStore>, 'loadPosts' | 'loadMorePosts'>>;
 
   beforeEach(async () => {
-    postsStore = Object.assign(
-      jasmine.createSpyObj('PostsStore', ['loadPosts', 'loadMorePosts']),
-      {
-        posts: { data: { data: signal([]) }, isLoading: signal(false) },
-        hasMorePosts: signal(false),
-      },
-    );
+    postsStore = Object.assign(jasmine.createSpyObj('PostsStore', ['loadPosts', 'loadMorePosts']), {
+      posts: { data: { data: signal([]) }, isLoading: signal(false) },
+      hasMorePosts: signal(false),
+    });
 
     TestBed.overrideComponent(PostsList, {
       set: {

@@ -1,25 +1,51 @@
-<app-dialog [visible]="visible()" (visibilityChange)="visible.set($event)" [title]="'users.ban.title' | translate"
-  icon="pi pi-ban" styleClass="w-full sm:w-[500px]">
+<app-dialog
+  [visible]="visible()"
+  (visibilityChange)="visible.set($event)"
+  [title]="'users.ban.title' | translate"
+  icon="pi pi-ban"
+  styleClass="w-full sm:w-[500px]"
+>
   @if (selectedUser(); as user) {
-  <p class="text-color mb-4">
-    {{ "users.ban.targetUser" | translate }}:
-    <strong>{{ user.username }}</strong>
-  </p>
+    <p class="text-color mb-4">
+      {{ 'users.ban.targetUser' | translate }}:
+      <strong>{{ user.username }}</strong>
+    </p>
   }
 
   <form (submit)="onApply($event)" class="w-full flex flex-col gap-5">
-    <app-input-field-signal-forms [field]="banForm.banType" type="select" label="users.ban.typeLabel"
-      [options]="banTypeOptions" />
+    <app-input-field-signal-forms
+      [field]="banForm.banType"
+      type="select"
+      label="users.ban.typeLabel"
+      [options]="banTypeOptions"
+    />
     @if (banForm.banType().value() === UserBanType.TIME) {
-    <app-input-field-signal-forms [field]="banForm.durationMinutes" type="select" label="users.ban.durationLabel"
-      [options]="durationOptions" />
+      <app-input-field-signal-forms
+        [field]="banForm.durationMinutes"
+        type="select"
+        label="users.ban.durationLabel"
+        [options]="durationOptions"
+      />
     }
 
     <div dialogFooter class="w-full flex items-center justify-end gap-2">
-      <button pButton size="large" type="button" [outlined]="true" (click)="changeVisibility(false)" class="w-32"><span
-          pButtonLabel>{{ 'common.cancel' | translate }}</span></button>
-      <button pButton type="submit" size="large" class="w-32"
-        [disabled]="banForm().invalid() || banForm().submitting()">
+      <button
+        pButton
+        size="large"
+        type="button"
+        [outlined]="true"
+        (click)="changeVisibility(false)"
+        class="w-32"
+      >
+        <span pButtonLabel>{{ 'common.cancel' | translate }}</span>
+      </button>
+      <button
+        pButton
+        type="submit"
+        size="large"
+        class="w-32"
+        [disabled]="banForm().invalid() || banForm().submitting()"
+      >
         <span pButtonLabel>{{ 'users.ban.apply' | translate }}</span>
       </button>
     </div>

@@ -5,7 +5,7 @@
     class="text-nowrap"
   />
 } @else if (TableColumnType.DATE === columnType) {
-  {{ value ? (value | date: "dd/MM/yyyy") : "-" }}
+  {{ value ? (value | date: 'dd/MM/yyyy') : '-' }}
 } @else {
-  {{ value ?? "-" }}
+  {{ value ?? '-' }}
 }

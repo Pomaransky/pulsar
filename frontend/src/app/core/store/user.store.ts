@@ -1,10 +1,4 @@
-import {
-  patchState,
-  signalStore,
-  withMethods,
-  withProps,
-  withState,
-} from '@ngrx/signals';
+import { patchState, signalStore, withMethods, withProps, withState } from '@ngrx/signals';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { User } from '../models';
 
@@ -27,12 +21,12 @@ export const UserStore = signalStore(
   withProps(({ me }) => ({
     me$: toObservable(me),
   })),
-  withMethods((store) => ({
+  withMethods(store => ({
     setMe(user: User | null) {
       patchState(store, { me: { ...store.me(), data: user } });
     },
     setMeLoading(isLoading: boolean) {
       patchState(store, { me: { ...store.me(), isLoading } });
     },
-  })),
+  }))
 );

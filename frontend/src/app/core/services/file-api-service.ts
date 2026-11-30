@@ -11,12 +11,7 @@ export class FileApiService extends ApiService {
     super();
   }
 
-  uploadFile(
-    file: File,
-    ref: string,
-    refId: number,
-    field: string,
-  ): Observable<Media[]> {
+  uploadFile(file: File, ref: string, refId: number, field: string): Observable<Media[]> {
     const formData = new FormData();
     formData.append('files', file);
     formData.append('ref', ref);

@@ -14,13 +14,13 @@ export const adminGuard: CanActivateFn = () => {
 
   if (!user) {
     return userApiService.getMe().pipe(
-      map((user) => {
+      map(user => {
         if (!user || user.role?.type !== UserRoleType.ADMIN) {
           router.navigate(['/']);
           return false;
         }
         return true;
-      }),
+      })
     );
   }
 

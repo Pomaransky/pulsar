@@ -1,12 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable, tap, catchError, throwError, of } from 'rxjs';
 import { ApiService } from './api-service';
-import {
-  LoginCredentials,
-  AuthResponse,
-  RegisterCredentials,
-  ChangePassword,
-} from '../models/auth';
+import { LoginCredentials, AuthResponse, RegisterCredentials, ChangePassword } from '../models/auth';
 import { UserStore } from '../store/user.store';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -32,18 +27,14 @@ export class AuthService extends ApiService {
       password: data.password,
       passwordConfirmation: data.passwordConfirmation,
     }).pipe(
-      tap((response) => {
+      tap(response => {
         localStorage.setItem('jwt_token', response.jwt);
-        this.toastService.successToast(
-          this.translate.instant('changePassword.passwordChangedSuccess'),
-        );
+        this.toastService.successToast(this.translate.instant('changePassword.passwordChangedSuccess'));
       }),
-      catchError((error) => {
-        const message =
-          error?.error?.error?.message ||
-          'changePassword.changePasswordError';
+      catchError(error => {
+        const message = error?.error?.error?.message || 'changePassword.changePasswordError';
         return throwError(() => new Error(message));
-      }),
+      })
     );
   }
 
@@ -53,12 +44,10 @@ export class AuthService extends ApiService {
         localStorage.setItem('jwt_token', response.jwt);
         this.router.navigate(['/']);
       }),
-      catchError((error) => {
-        const message =
-          error?.error?.error?.message ||
-          'login.loginError';
+      catchError(error => {
+        const message = error?.error?.error?.message || 'login.loginError';
         return throwError(() => new Error(message));
-      }),
+      })
     );
   }
 
@@ -68,16 +57,14 @@ export class AuthService extends ApiService {
         this.toastService.successToast(
           this.translate.instant('auth.registerSuccess', {
             username: response.user.username,
-          }),
+          })
         );
         this.router.navigate(['/login']);
       }),
-      catchError((error) => {
-        const message =
-          error?.error?.error?.message ||
-          'register.registerError';
+      catchError(error => {
+        const message = error?.error?.error?.message || 'register.registerError';
         return throwError(() => new Error(message));
-      }),
+      })
     );
   }
 

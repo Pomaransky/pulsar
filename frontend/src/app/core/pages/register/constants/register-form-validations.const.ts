@@ -8,9 +8,7 @@ interface RegisterValidations {
 }
 
 export const REGISTER_VALIDATIONS: RegisterValidations = {
-  username: [
-    { key: 'required', message: 'registerValidations.usernameRequired' },
-  ],
+  username: [{ key: 'required', message: 'registerValidations.usernameRequired' }],
   email: [
     { key: 'required', message: 'registerValidations.emailRequired' },
     { key: 'email', message: 'registerValidations.invalidEmail' },

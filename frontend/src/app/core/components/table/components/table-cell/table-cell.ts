@@ -50,9 +50,7 @@ export class TableCell {
     }
   }
 
-  private getBanTypeSeverity(
-    banType: string | null | undefined,
-  ): 'success' | 'danger' | 'warn' | 'info' {
+  private getBanTypeSeverity(banType: string | null | undefined): 'success' | 'danger' | 'warn' | 'info' {
     switch (banType) {
       case UserBanType.SHADOW:
         return 'warn';

@@ -13,7 +13,9 @@
     {
       "files": "*.html",
       "options": {
-        "parser": "angular"
+        "parser": "angular",
+        "printWidth": 80,
+        "singleAttributePerLine": false
       }
     }
   ]

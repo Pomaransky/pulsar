@@ -1,11 +1,4 @@
-import {
-  Component,
-  inject,
-  Input,
-  OnInit,
-  SimpleChanges,
-  OnChanges,
-} from '@angular/core';
+import { Component, inject, Input, OnInit, SimpleChanges, OnChanges } from '@angular/core';
 import { PostsQuery, PostsStore } from '../../store/posts.store';
 import { TranslateModule } from '@ngx-translate/core';
 import { PostCard } from '../post-card/post-card';

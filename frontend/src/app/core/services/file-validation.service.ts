@@ -20,24 +20,22 @@ export class FileValidationService {
     options: {
       maxFileSize: number;
       acceptFileTypes: string[];
-    },
+    }
   ): boolean {
     if (file.size > options.maxFileSize) {
       this.toastService.errorToast(
         this.translate.instant('upload.maxFileSizeExceeded', {
           maxSize: formatFileSize(options.maxFileSize),
-        }),
+        })
       );
       return false;
     }
     if (!options.acceptFileTypes.includes(file.type)) {
-      const fileTypesLabel = options.acceptFileTypes
-        .map((t) => t.split('/').pop()?.toUpperCase() ?? t)
-        .join(', ');
+      const fileTypesLabel = options.acceptFileTypes.map(t => t.split('/').pop()?.toUpperCase() ?? t).join(', ');
       this.toastService.errorToast(
         this.translate.instant('upload.invalidFileType', {
           fileTypes: fileTypesLabel,
-        }),
+        })
       );
       return false;
     }
