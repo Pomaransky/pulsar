@@ -9,6 +9,7 @@ import { fieldsMatchValidator } from '../../../../validators/fields-match.valida
 import { firstValueFrom } from 'rxjs';
 import { ChangePassword } from '../../../../models/auth';
 import { MessageModule } from 'primeng/message';
+import { mapFormServerErrors } from '../../../../utils/map-form-server-errors';
 
 const initialFormModel = { currentPassword: '', password: '', passwordConfirmation: '' };
 
@@ -53,13 +54,7 @@ export class ChangePasswordDialog {
         this.changeVisibility(false);
         return undefined;
       } catch (err) {
-        return [
-          {
-            field: f,
-            kind: 'auth',
-            message: (err instanceof Error && err.message) || 'changePassword.changePasswordError',
-          },
-        ];
+        return mapFormServerErrors(f, err, 'changePassword.changePasswordError');
       }
     });
   }

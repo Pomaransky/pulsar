@@ -38,6 +38,7 @@
     "search": "Szukaj...",
     "success": "Sukces",
     "error": "Błąd",
+    "unexpectedError": "Nieoczekiwany błąd",
     "back": "Wstecz",
     "comingSoon": "Wkrótce"
   },
