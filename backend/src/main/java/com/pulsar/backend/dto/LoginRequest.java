@@ -3,9 +3,9 @@ package com.pulsar.backend.dto;
 import jakarta.validation.constraints.NotBlank;
 
 public record LoginRequest(
-        @NotBlank(message = "Email or username is required")
+        @NotBlank(message = "{validation.emailOrUsername.required}")
         String identifier,
 
-        @NotBlank(message = "Password is required")
+        @NotBlank(message = "{validation.password.required}")
         String password
 ) {}

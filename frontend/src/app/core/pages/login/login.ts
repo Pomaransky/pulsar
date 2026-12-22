@@ -16,6 +16,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ModalService } from '../../services/modal.service';
 import { form, required, minLength, submit } from '@angular/forms/signals';
 import { InputFieldSignalForms } from '../../components/input-field-signal-forms/input-field-signal-forms';
+import { mapFormServerErrors } from '../../utils/map-form-server-errors';
 
 @Component({
   selector: 'app-login',
@@ -58,14 +59,7 @@ export class Login implements OnInit {
         await firstValueFrom(this.authService.login(f().value()));
         return undefined; // Succsess
       } catch (err) {
-        // throwError from AuthService
-        return [
-          {
-            field: f, // Form-wide error
-            kind: 'auth',
-            message: (err instanceof Error && err?.message) || 'login.loginError',
-          },
-        ];
+        return mapFormServerErrors(f, err, 'login.loginError');
       }
     });
   }

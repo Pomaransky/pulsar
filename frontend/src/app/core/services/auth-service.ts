@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable, tap, catchError, throwError, of, map, finalize } from 'rxjs';
+import { Observable, tap, catchError, of, map, finalize } from 'rxjs';
 import { ApiService } from './api-service';
 import { LoginCredentials, RegisterCredentials, ChangePassword, User } from '../models/auth';
 import { UserStore } from '../store/user.store';
@@ -24,10 +24,6 @@ export class AuthService extends ApiService {
     }).pipe(
       tap(() => {
         this.toastService.successToast(this.translate.instant('changePassword.passwordChangedSuccess'));
-      }),
-      catchError(error => {
-        const message = error.error.detail || 'changePassword.changePasswordError';
-        return throwError(() => new Error(message));
       })
     );
   }
@@ -37,10 +33,6 @@ export class AuthService extends ApiService {
       tap((user: User) => {
         this.userStore.setMe(user);
         this.router.navigate(['/']);
-      }),
-      catchError(error => {
-        const message = error.error.detail || 'login.loginError';
-        return throwError(() => new Error(message));
       })
     );
   }
@@ -54,10 +46,6 @@ export class AuthService extends ApiService {
           })
         );
         this.router.navigate(['/login']);
-      }),
-      catchError(error => {
-        const message = error.error.detail || 'register.registerError';
-        return throwError(() => new Error(message));
       })
     );
   }

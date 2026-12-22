@@ -15,6 +15,7 @@ import { ModalService } from '../../services/modal.service';
 import { email, form, minLength, pattern, required, submit } from '@angular/forms/signals';
 import { fieldsMatchValidator } from '../../validators/fields-match.validator';
 import { InputFieldSignalForms } from '../../components/input-field-signal-forms/input-field-signal-forms';
+import { mapFormServerErrors } from '../../utils/map-form-server-errors';
 
 interface RegisterForm {
   username: string;
@@ -78,13 +79,7 @@ export class Register implements OnInit {
         await firstValueFrom(this.authService.register(credentials));
         return undefined;
       } catch (err) {
-        return [
-          {
-            field: f,
-            kind: 'auth',
-            message: (err instanceof Error && err.message) || 'register.registerError',
-          },
-        ];
+        return mapFormServerErrors(f, err, 'register.registerError');
       }
     });
   }
